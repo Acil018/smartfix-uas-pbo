@@ -1,6 +1,6 @@
 # HANDOFF SmartFix
 
-Terakhir diperbarui: 2 Desember 2026. Tenggat pengumpulan: 6 Desember 2026 pukul 23:50.
+Terakhir diperbarui: 2 Desember 2026 (cicilan 4). Tenggat pengumpulan: 6 Desember 2026 pukul 23:50.
 
 ## 1. Status
 
@@ -12,7 +12,10 @@ Terakhir diperbarui: 2 Desember 2026. Tenggat pengumpulan: 6 Desember 2026 pukul
 | package model (enum dan kelas domain) | Selesai, lulus ModelSmokeTest |
 | package dao (KoneksiDB, PelangganDAO, TeknisiDAO, TiketServisDAO, SukuCadangDAO, GaransiDAO, plus AdminDAO, PerangkatDAO, DaoUtil) | Selesai, lulus DaoSmokeTest (19) di MySQL 8.4 |
 | package service (LayananServis) | Selesai ditulis, lulus LayananServisTest (48) di MariaDB 10.11. **Belum dijalankan di Laragon**, tolong uji |
-| package view (11 form) | Belum |
+| package view: UiUtil, Navigasi, Main | Selesai |
+| package view: FrmLogin, FrmDashboard, FrmPenerimaan, FrmPenugasan (bagian Bagas) | Selesai, sudah diuji tampilannya dan perilaku tombolnya (17 uji, MariaDB) |
+| package view: FrmPelanggan, FrmSukuCadang, FrmPembayaran (bagian Ikmal Fitra Fadilah) | Belum |
+| package view: FrmPemeriksaan, FrmStatusPerbaikan, FrmGaransi, FrmLaporan (bagian Ikmal Firmansyah) | Belum |
 | Pengujian 14 skenario, tangkapan layar, laporan | Belum |
 | Slide PPTX dan naskah video | Belum |
 
@@ -103,10 +106,10 @@ Package `smartfix.exception`
 
 ## 6. Langkah berikutnya
 
-1. Run File `test/smartfix/LayananServisTest.java` di Laragon (harus `Hasil: 48 lulus, 0 gagal`). Uji ini membersihkan data ujinya sendiri.
-2. Cicilan 4: form Swing, dimulai dari FrmLogin, FrmDashboard, FrmPenerimaan. Form hanya memanggil `LayananServis`.
-3. Cicilan 5 dan seterusnya: FrmPenugasan, FrmPemeriksaan, FrmStatusPerbaikan, FrmSukuCadang, FrmPembayaran, FrmGaransi, FrmLaporan, FrmPelanggan.
-4. Isi hasil aktual 14 skenario di Bab 5 (T-01 sampai T-14 sudah tercakup di `LayananServisTest`, tinggal diuji lewat tampilan).
+1. Set Main Class `smartfix.Main`, jalankan aplikasi (F6), coba login `admin` / `admin123`, buat satu tiket lewat Penerimaan, lalu tugaskan lewat Penugasan.
+2. Ikmal Fitra Fadilah dan Ikmal Firmansyah mengerjakan form bagian masing-masing (bagian 9) di branch sendiri.
+3. Bagas: lanjut mengisi laporan (Bab 4 tangkapan layar, Bab 5 hasil uji lewat tampilan, Bab 3 dan 4 sesuai bagian 4 di atas).
+4. Setelah semua form selesai: uji 14 skenario Bab 5 lewat tampilan dan ambil tangkapan layar, lalu slide dan video.
 
 ## 7. Pembagian tugas (isi, juga untuk Lampiran 2 laporan)
 
@@ -115,3 +118,61 @@ Package `smartfix.exception`
 | Bagas Saputra | | |
 | Ikmal Fitra Fadilah | | |
 | Ikmal Firmansyah | | |
+
+## 8. Aturan membuat form (wajib sama untuk semua anggota)
+
+Supaya form buatan tiga orang bisa disambung tanpa bentrok:
+
+1. **Satu form satu file** di package `smartfix.view`, nama persis seperti Bab 3.5: `FrmLogin`, `FrmDashboard`, `FrmPelanggan`, `FrmPenerimaan`, `FrmPenugasan`, `FrmPemeriksaan`, `FrmStatusPerbaikan`, `FrmSukuCadang`, `FrmPembayaran`, `FrmGaransi`, `FrmLaporan`.
+2. **Kelasnya `extends javax.swing.JFrame`**, dan constructor-nya menerima pengguna yang login: `public FrmContoh(Pengguna pengguna)`. Kecuali `FrmLogin` yang constructor-nya kosong.
+3. **Form hanya memakai `LayananServis`.** Jangan `import smartfix.dao.*` dan jangan menulis SQL di form. Buat satu field: `private final LayananServis layanan = new LayananServis();`
+4. **Membuka form lain** dari FrmDashboard: `new FrmPelanggan(pengguna).setVisible(true);`. Form anak memakai `setDefaultCloseOperation(DISPOSE_ON_CLOSE)`, hanya FrmDashboard dan FrmLogin yang `EXIT_ON_CLOSE`.
+5. **Menangani error di setiap tombol.** Cara paling ringkas: bungkus isi tombol dengan `UiUtil.aman(this, () -> { ... });` (lihat contoh di FrmPenerimaan). Ini setara dengan pola try-catch di bawah. Jangan membiarkan exception lolos ke console:
+
+```java
+try {
+    // panggil layanan
+} catch (DataTidakValidException | StokTidakCukupException | TeknisiPenuhException ex) {
+    JOptionPane.showMessageDialog(this, ex.getMessage(), "Peringatan", JOptionPane.WARNING_MESSAGE);
+} catch (KesalahanDatabaseException ex) {
+    JOptionPane.showMessageDialog(this, ex.getMessage(), "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
+}
+```
+
+6. **Hak akses (NFR-03):** FrmPemeriksaan hanya untuk Teknisi, FrmPelanggan, FrmPenerimaan, FrmPenugasan, FrmSukuCadang, FrmPembayaran, FrmGaransi, dan FrmLaporan hanya untuk Admin, FrmDashboard dan FrmStatusPerbaikan untuk keduanya. FrmDashboard menyembunyikan tombol menu yang tidak boleh diakses perannya (`pengguna instanceof Admin`).
+7. **Satu form dikerjakan satu orang.** File `.form` buatan GUI Builder hampir tidak bisa digabung otomatis oleh Git, jadi dua orang tidak boleh mengedit form yang sama.
+8. **Nama komponen:** awalan jenis komponen, misalnya `txtNama`, `btnSimpan`, `cmbKategori`, `tblTiket`, `lblEstimasi`, `areaKeluhan`.
+
+## 8b. Kelas bersama yang sudah tersedia (pakai, jangan tulis ulang)
+
+Semua ada di package `smartfix.view`. Contoh pemakaian yang lengkap: baca `FrmPenerimaan.java` dan `FrmPenugasan.java`.
+
+| Kelas atau method | Kegunaan |
+|-|-|
+| `UiUtil.siapkan(this, "Judul", lebar, tinggi)` | judul jendela, ukuran, posisi tengah, tutup dengan dispose. Panggil pertama di constructor |
+| `UiUtil.header("Judul", "keterangan")` | header biru, pasang di `BorderLayout.NORTH` |
+| `UiUtil.bagian("Judul")` | panel putih berbingkai untuk mengelompokkan isi |
+| `UiUtil.panelBeralur()` dan `UiUtil.baris(panel, y, "Label", komponen)` | form "label dan isian" yang rapi |
+| `UiUtil.tombolUtama("Simpan")` dan `UiUtil.tombol("Reset")` | tombol biru untuk aksi utama dan tombol biasa |
+| `UiUtil.modelTabel("Kolom1", ...)`, `UiUtil.tabel(model)`, `UiUtil.gulir(tabel)`, `UiUtil.lebarKolom(tabel, 100, 200, ...)` | tabel seragam yang tidak bisa diedit |
+| `UiUtil.aman(this, () -> {...})` | penanganan error baku untuk isi tombol |
+| `UiUtil.info/peringatan/error/konfirmasi(this, "pesan")` | kotak dialog |
+| `UiUtil.waktu(LocalDateTime)`, `UiUtil.teksStatus(enum)`, `LayananServis.rupiah(double)` | format tampilan |
+| `Navigasi.buka(this, "FrmNama", pengguna, saatTutup)` | membuka form lain lewat nama kelas |
+
+**Form baru otomatis muncul di FrmDashboard** (daftar `MENU` sudah memuat semua nama form dan hak akses per peran), jadi tidak perlu mengedit FrmDashboard.
+
+**Menjalankan satu form tanpa login:** buka `test/smartfix/BukaForm.java`, ubah konstanta `FORM`, `PENGGUNA`, dan `SANDI`, lalu klik kanan dan Run File (Shift+F6). Jangan commit perubahan konstanta itu.
+
+**Menjalankan seluruh aplikasi:** klik kanan project, Properties, Run, isi Main Class dengan `smartfix.Main`. Lalu tekan F6.
+
+## 9. Usulan pembagian form
+
+| Pemegang | Form |
+|-|-|
+| Bagas | FrmLogin, FrmDashboard, FrmPenerimaan, FrmPenugasan |
+| Ikmal Fitra Fadilah | FrmPelanggan, FrmSukuCadang, FrmPembayaran |
+| Ikmal Firmansyah | FrmPemeriksaan, FrmStatusPerbaikan, FrmGaransi, FrmLaporan |
+
+Pembagian ini boleh diubah, asal dicatat di sini. Branch tiap orang: `feat/view-nama`, misalnya `feat/view-bagas`.
+

@@ -11,7 +11,7 @@
 USE db_smartfix;
 
 INSERT INTO admin (id_admin, nama, no_hp, username, password_hash) VALUES
-('ADM01', 'Admin Utama', '081234567890', 'admin',
+('Aitem_suku_cadangitem_suku_cadangsuku_cadangsuku_cadangDM01', 'Admin Utama', '081234567890', 'admin',
  '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9');
 
 INSERT INTO teknisi (id_teknisi, nama, no_hp, spesialisasi, aktif, username, password_hash) VALUES

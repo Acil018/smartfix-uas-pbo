@@ -33,7 +33,7 @@ src/smartfix/
     exception/   exception khusus
     dao/         akses database (KoneksiDB, *DAO)
     service/     logika bisnis (LayananServis)
-    view/        form Swing
+    view/        form Swing (UiUtil dan Navigasi dipakai bersama semua form)
 test/      ModelSmokeTest (tanpa database), DaoSmokeTest (MySQL, di-rollback), LayananServisTest (alur lengkap 14 skenario, membersihkan datanya sendiri)
 HANDOFF.md catatan kontrak kelas, keputusan, dan status pengerjaan
 ```
@@ -43,7 +43,7 @@ HANDOFF.md catatan kontrak kelas, keputusan, dan status pengerjaan
 1. Nyalakan MySQL di Laragon.
 2. Buka HeidiSQL, jalankan `db/schema.sql`, lalu `db/seed.sql`.
 3. Buka project di NetBeans dan pastikan JAR Connector/J ada di `lib` dan terdaftar di Libraries.
-4. Jalankan project (form Login menjadi titik masuk setelah bagian view selesai).
+4. Klik kanan project, Properties, Run, isi Main Class dengan `smartfix.Main`, lalu jalankan project (F6). Form Login yang tampil pertama.
 
 Akun awal: `admin` / `admin123`, teknisi `budi`, `dewi`, `agus`, `rina` / `teknisi123`.
 
