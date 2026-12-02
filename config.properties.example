@@ -1,0 +1,5 @@
+# Salin file ini menjadi config.properties (di folder project) jika pengaturan MySQL Anda berbeda
+# dari bawaan Laragon. File config.properties tidak ikut Git.
+db.url=jdbc:mysql://localhost:3306/db_smartfix?sslMode=DISABLED&allowPublicKeyRetrieval=true
+db.user=root
+db.password=

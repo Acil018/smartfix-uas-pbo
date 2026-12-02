@@ -33,3 +33,5 @@ nbdist/
 # Konfigurasi lokal
 config.properties
 *.log
+
+!lib/*.jar
