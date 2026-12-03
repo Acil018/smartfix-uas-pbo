@@ -14,8 +14,8 @@ Terakhir diperbarui: 2 Desember 2026 (cicilan 4). Tenggat pengumpulan: 6 Desembe
 | package service (LayananServis) | Selesai ditulis, lulus LayananServisTest (48) di MariaDB 10.11. **Belum dijalankan di Laragon**, tolong uji |
 | package view: UiUtil, Navigasi, Main | Selesai |
 | package view: FrmLogin, FrmDashboard, FrmPenerimaan, FrmPenugasan (bagian Bagas) | Selesai, sudah diuji tampilannya dan perilaku tombolnya (17 uji, MariaDB) |
-| package view: FrmPelanggan, FrmSukuCadang, FrmPembayaran (bagian Ikmal Fitra Fadilah) | Belum |
-| package view: FrmPemeriksaan, FrmStatusPerbaikan, FrmGaransi, FrmLaporan (bagian Ikmal Firmansyah) | Belum |
+| package view: FrmPelanggan, FrmSukuCadang, FrmPembayaran (ditulis Ikmal Fitra Fadilah) | Selesai, sudah digabung ke main dan dicek di Laragon |
+| package view: FrmPemeriksaan, FrmStatusPerbaikan, FrmGaransi, FrmLaporan (ditulis Bagas, dibantu Claude, menggantikan bagian Ikmal Firmansyah) | Selesai, lulus 36 uji perilaku tombol dan alur lewat tampilan (MariaDB) |
 | Pengujian 14 skenario, tangkapan layar, laporan | Belum |
 | Slide PPTX dan naskah video | Belum |
 
@@ -107,7 +107,7 @@ Package `smartfix.exception`
 ## 6. Langkah berikutnya
 
 1. Set Main Class `smartfix.Main`, jalankan aplikasi (F6), coba login `admin` / `admin123`, buat satu tiket lewat Penerimaan, lalu tugaskan lewat Penugasan.
-2. Ikmal Fitra Fadilah dan Ikmal Firmansyah mengerjakan form bagian masing-masing (bagian 9) di branch sendiri.
+2. Semua form sudah ada. Form bagian Ikmal Firmansyah ditulis Bagas; Ikmal Firmansyah menyusun laporan.
 3. Bagas: lanjut mengisi laporan (Bab 4 tangkapan layar, Bab 5 hasil uji lewat tampilan, Bab 3 dan 4 sesuai bagian 4 di atas).
 4. Setelah semua form selesai: uji 14 skenario Bab 5 lewat tampilan dan ambil tangkapan layar, lalu slide dan video.
 
@@ -115,9 +115,9 @@ Package `smartfix.exception`
 
 | Nama | Tugas | Kontribusi |
 |-|-|-|
-| Bagas Saputra | | |
-| Ikmal Fitra Fadilah | | |
-| Ikmal Firmansyah | | |
+| Bagas Saputra | Model, DAO, service, SQL, FrmLogin, FrmDashboard, FrmPenerimaan, FrmPenugasan, FrmPemeriksaan, FrmStatusPerbaikan, FrmGaransi, FrmLaporan, pengujian | Inti sistem dan sebagian besar form |
+| Ikmal Fitra Fadilah | FrmPelanggan, FrmSukuCadang, FrmPembayaran | 3 form (branch feat/view-ikmalfitra) |
+| Ikmal Firmansyah | Diagram OOD (Gambar 1 sampai 8), penyusunan laporan | Dokumen analisis, desain, dan laporan |
 
 ## 8. Aturan membuat form (wajib sama untuk semua anggota)
 
