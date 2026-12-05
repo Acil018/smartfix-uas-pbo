@@ -4,7 +4,7 @@ Aplikasi desktop Java Swing + MySQL untuk mengelola jasa perbaikan perangkat ele
 (smartphone, laptop, televisi): penerimaan keluhan, penugasan teknisi, pemeriksaan, estimasi biaya,
 stok suku cadang, status perbaikan, pembayaran, dan garansi.
 
-UAS Pemrograman Berorientasi Objek 2026/2027, tema D19, Kelompok 9, Kelas AB.
+UAS Pemrograman Berorientasi Objek 2026/2027, tema D19, Kelompok 8, Kelas AB.
 Program Studi Informatika, Fakultas Teknik, Universitas Siliwangi. Dosen: Rohmat Gunawan, M.T.
 
 ## Anggota
