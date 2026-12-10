@@ -124,9 +124,9 @@ public class FrmPemeriksaan extends JFrame {
 
         JPanel bagSuku = UiUtil.bagian("Suku Cadang yang Dibutuhkan");
         bagSuku.setLayout(new BorderLayout(0, 6));
-        JPanel pilih = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel pilih = new JPanel(new BorderLayout(8, 0));
         pilih.setOpaque(false);
-        cmbSuku.setPreferredSize(new Dimension(400, 28));
+        cmbSuku.setPreferredSize(new Dimension(200, 28));
         cmbSuku.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index,
@@ -139,11 +139,14 @@ public class FrmPemeriksaan extends JFrame {
                 return k;
             }
         });
-        pilih.add(new JLabel("Suku cadang"));
-        pilih.add(cmbSuku);
-        pilih.add(new JLabel("Jumlah"));
-        pilih.add(spnJumlah);
-        pilih.add(btnTambah);
+        JPanel kananPilih = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        kananPilih.setOpaque(false);
+        kananPilih.add(new JLabel("Jumlah"));
+        kananPilih.add(spnJumlah);
+        kananPilih.add(btnTambah);
+        pilih.add(new JLabel("Suku cadang"), BorderLayout.WEST);
+        pilih.add(cmbSuku, BorderLayout.CENTER);
+        pilih.add(kananPilih, BorderLayout.EAST);
         bagSuku.add(pilih, BorderLayout.NORTH);
         UiUtil.lebarKolom(tblItem, 70, 220, 60, 110, 110, 100);
         bagSuku.add(UiUtil.gulir(tblItem), BorderLayout.CENTER);
