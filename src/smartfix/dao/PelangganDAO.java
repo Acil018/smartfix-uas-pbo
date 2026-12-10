@@ -59,7 +59,7 @@ public class PelangganDAO {
     /** Pencarian berdasarkan sebagian ID, nama, atau nomor HP. */
     public List<Pelanggan> cari(Connection c, String kata) throws SQLException {
         String sql = "SELECT id_pelanggan, nama, no_hp, alamat FROM pelanggan "
-                + "WHERE id_pelanggan LIKE ? OR nama LIKE ? OR no_hp LIKE ? ORDER BY nama";
+            + "WHERE id_pelanggan LIKE ? OR nama LIKE ? OR no_hp LIKE ? ORDER BY id_pelanggan DESC";
         String pola = "%" + kata + "%";
         try (PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, pola);
@@ -76,7 +76,7 @@ public class PelangganDAO {
     }
 
     public List<Pelanggan> semua(Connection c) throws SQLException {
-        String sql = "SELECT id_pelanggan, nama, no_hp, alamat FROM pelanggan ORDER BY nama";
+        String sql = "SELECT id_pelanggan, nama, no_hp, alamat FROM pelanggan ORDER BY id_pelanggan DESC";
         try (Statement st = c.createStatement(); ResultSet rs = st.executeQuery(sql)) {
             List<Pelanggan> hasil = new ArrayList<>();
             while (rs.next()) {

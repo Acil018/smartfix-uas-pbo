@@ -89,7 +89,7 @@ public class FrmLogin extends JFrame {
         c.gridy = 7;
         kartu.add(btnMasuk, c);
 
-        JLabel kaki = new JLabel("UAS PBO 2026 - Kelompok 9 - Universitas Siliwangi", SwingConstants.CENTER);
+        JLabel kaki = new JLabel("UAS PBO 2026 - Universitas Siliwangi", SwingConstants.CENTER);
         kaki.setForeground(UiUtil.ABU_TEKS);
         kaki.setBorder(BorderFactory.createEmptyBorder(0, 0, 14, 0));
 
